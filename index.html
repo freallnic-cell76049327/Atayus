@@ -484,16 +484,12 @@ function vCaja(){
 }
 function verT(id){ticket(S.sales.filter(function(s){return s.id==id})[0])}
 S=load();save();render();
-if('serviceWorker' in navigator&&location.protocol!='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
 </script>
 </body>
 </html>
-<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b27fc9226d37afe641ee764" data-netlify-site-id="2920092e-b337-413b-970d-3dc041d7756b" data-agent-runner-id="6b27fac43e12be243304c7df"></script>
-<script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="2920092e-b337-413b-970d-3dc041d7756b" data-app-host="app.netlify.com"></script>
-0 commit comments
-Comments
-0
- (0)
-Comment
-You're not receiving notifications from this thread.
 
