@@ -26,12 +26,15 @@ input,select{font:inherit;color:var(--ink);background:var(--sf2);border:1px soli
 .btn{background:var(--gold);color:#1b1305;border:0;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;width:100%;margin-top:6px}
 .btn.sec{background:none;color:var(--gold);border:1px solid var(--gold)}
 .btn.sm{width:auto;padding:7px 12px;margin:0;font-size:14px}
+.sticky-top{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.sticky-top .grid{margin-top:6px}
+.sticky-top .btn{margin-top:0;padding:7px 8px;font-size:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .mesa{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left;min-height:74px}
 .mesa.open{border-color:var(--gold);background:var(--sf2)}
 .mesa b{font-family:Impact,sans-serif;font-weight:400;font-size:18px;display:block}
 .split{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;margin:8px 0}
-.cats{position:sticky;top:8px;align-self:start}
+.cats{position:sticky;top:170px;align-self:start}
 .cats button{display:block;width:100%;text-align:left;background:var(--sf);border:0;border-left:4px solid transparent;padding:11px 8px;font-size:13px;font-weight:600;margin-bottom:3px;border-radius:0 8px 8px 0}
 .cats button.on{background:var(--sf2);border-left-color:var(--gold);color:var(--gold)}
 .pr{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:4px;text-align:left}
@@ -66,8 +69,8 @@ nav button.on{color:#1b1305;background:var(--gold);font-weight:700}
 <script>
 var K='atayus-v2',S,view='mesas',tid=null,cat='nac';
 // id, nombre, corto, va a cocina, lleva inventario
-var CATS=[["nac", "Cervezas nacionales", "Nacionales", 0, 1], ["intl", "Cervezas internacionales", "Internac.", 0, 1], ["rtd", "RTD y Hard Seltzer", "RTD", 0, 1], ["tajadas", "Tajadas y tostones", "Tajadas", 1, 0], ["canasta", "Canasta de pl\u00e1tano", "Canasta", 1, 0], ["alas", "Alas", "Alas", 1, 0], ["platos", "Platos y antojos", "Platos", 1, 0], ["bebida", "Bebidas sin alcohol", "Bebidas", 0, 1], ["mix", "Mix (micheladas)", "Mix", 0, 0], ["ron", "Rones", "Rones", 0, 1], ["tequila", "Tequila", "Tequila", 0, 1], ["trago", "Tragos", "Tragos", 0, 0]];
-var D=[["nac", "Victoria Frost", 44], ["nac", "Victoria Cl\u00e1sica", 54], ["nac", "Victoria Cl\u00e1sica Lata", 50], ["nac", "To\u00f1a", 54], ["nac", "To\u00f1a Lata", 50], ["nac", "To\u00f1a Ultra", 54], ["nac", "To\u00f1a Light", 54], ["nac", "Boreal", 64], ["nac", "Moroptente", 80], ["nac", "Cubetazo Victoria Frost", 220, 0], ["nac", "Cubetazo Victoria Cl\u00e1sica", 270, 0], ["nac", "Cubetazo To\u00f1a", 270, 0], ["nac", "Cubetazo To\u00f1a Light", 270, 0], ["intl", "Miller Lite", 55], ["intl", "Sol", 75], ["intl", "Heineken", 80], ["intl", "Heineken 0.0", 80], ["intl", "Paulaner", 100], ["rtd", "Smirnoff Ice", 85], ["rtd", "Bliss", 80], ["rtd", "Bamboo 350 ml", 60], ["rtd", "Bamboo 473 ml", 70], ["rtd", "Spark (Hard Seltzer)", 55], ["rtd", "Ad\u00e1n & Eva (Hard Seltzer)", 65], ["tajadas", "Tajadas de res", 220], ["tajadas", "Tajadas de cerdo", 200], ["tajadas", "Tajadas de pollo", 200], ["tajadas", "Tajadas mixta", 380], ["tajadas", "Tajadas con queso", 170], ["tajadas", "Tostones mixtos", 200], ["tajadas", "Moronga con tostones", 0], ["tajadas", "Nachos", 200], ["canasta", "Canasta pl\u00e1tano: frijoles y queso", 180], ["canasta", "Canasta pl\u00e1tano: carne y queso", 220], ["alas", "Alas de 4 piezas", 170], ["alas", "Alas de 6 piezas", 250], ["alas", "Alas de 12 piezas", 470], ["alas", "Alas barbacoa", 250], ["alas", "Alas b\u00fafalo", 250], ["platos", "Fajitas de pollo", 200], ["platos", "Pollo a la plancha", 200], ["platos", "Costilla de cerdo", 250], ["platos", "Tacos 3 piezas", 200], ["platos", "Salchipapa", 120], ["platos", "Maruchan", 80], ["mix", "Mix michelada de tamarindo", 80], ["mix", "Mix michelada de calala", 80], ["mix", "Mix michelada original", 80], ["mix", "Mix de chelada", 80], ["ron", "Ultra Lite media", 360], ["ron", "Ultra Lite litro", 600], ["ron", "Extra Lite media", 360], ["ron", "Extra Lite litro", 670], ["ron", "Gran Reserva 7 a\u00f1os media", 460], ["ron", "Gran Reserva 7 a\u00f1os litro", 850], ["ron", "Gran Reserva 7 a\u00f1os cuarto", 230], ["ron", "Cristalino", 0], ["tequila", "Jimador botella", 1100], ["tequila", "Rancho Escondido", 750], ["tequila", "Cerro de Oro botella", 1100], ["trago", "Rancho Escondido 3x", 180], ["trago", "Jimador 3x", 360], ["trago", "Jimador", 150], ["trago", "Gran Reserva", 60], ["trago", "Ultra Lite", 50], ["trago", "Extra Lite", 50], ["trago", "Cerro de Oro 3x", 180]];
+var CATS=[["nac", "Cervezas nacionales", "Nacionales", 0, 1], ["intl", "Cervezas internacionales", "Internac.", 0, 1], ["rtd", "RTD y Hard Seltzer", "RTD", 0, 1], ["tajadas", "Tajadas y tostones", "Tajadas", 1, 0], ["canasta", "Canasta de pl\u00e1tano", "Canasta", 1, 0], ["alas", "Alas", "Alas", 1, 0], ["platos", "Platos y antojos", "Platos", 1, 0], ["bebida", "Bebidas sin alcohol", "Bebidas", 0, 1], ["mix", "Mix (micheladas)", "Mix", 0, 0], ["ron", "Rones", "Rones", 0, 1], ["tequila", "Tequila", "Tequila", 0, 1], ["trago", "Tragos", "Tragos", 0, 0], ["extras", "Extras y servicios", "Extras", 0, 0]];
+var D=[["nac", "Victoria Frost", 44], ["nac", "Victoria Cl\u00e1sica", 54], ["nac", "Victoria Cl\u00e1sica Lata", 50], ["nac", "To\u00f1a", 54], ["nac", "To\u00f1a Lata", 50], ["nac", "To\u00f1a Ultra", 54], ["nac", "To\u00f1a Light", 54], ["nac", "Boreal", 64], ["nac", "Moroptente", 80], ["nac", "Cubetazo Victoria Frost", 220, 0], ["nac", "Cubetazo Victoria Cl\u00e1sica", 270, 0], ["nac", "Cubetazo To\u00f1a", 270, 0], ["nac", "Cubetazo To\u00f1a Light", 270, 0], ["intl", "Miller Lite", 55], ["intl", "Sol", 75], ["intl", "Heineken", 80], ["intl", "Heineken 0.0", 80], ["intl", "Paulaner", 100], ["rtd", "Smirnoff Ice", 85], ["rtd", "Bliss", 80], ["rtd", "Bamboo 350 ml", 60], ["rtd", "Bamboo 473 ml", 70], ["rtd", "Spark (Hard Seltzer)", 55], ["rtd", "Ad\u00e1n & Eva (Hard Seltzer)", 65], ["tajadas", "Tajadas de res", 220], ["tajadas", "Tajadas de cerdo", 200], ["tajadas", "Tajadas de pollo", 200], ["tajadas", "Tajadas mixta", 380], ["tajadas", "Tajadas con queso", 170], ["tajadas", "Tostones mixtos", 200], ["tajadas", "Moronga con tostones", 0], ["tajadas", "Nachos", 200], ["canasta", "Canasta pl\u00e1tano: frijoles y queso", 180], ["canasta", "Canasta pl\u00e1tano: carne y queso", 220], ["alas", "Alas de 4 piezas", 170], ["alas", "Alas de 6 piezas", 250], ["alas", "Alas de 12 piezas", 470], ["alas", "Alas barbacoa", 250], ["alas", "Alas b\u00fafalo", 250], ["platos", "Fajitas de pollo", 200], ["platos", "Pollo a la plancha", 200], ["platos", "Costilla de cerdo", 250], ["platos", "Tacos 3 piezas", 200], ["platos", "Salchipapa", 120], ["platos", "Maruchan", 80], ["mix", "Mix michelada de tamarindo", 80], ["mix", "Mix michelada de calala", 80], ["mix", "Mix michelada original", 80], ["mix", "Mix de chelada", 80], ["ron", "Ultra Lite media", 360], ["ron", "Ultra Lite litro", 600], ["ron", "Extra Lite media", 360], ["ron", "Extra Lite litro", 670], ["ron", "Gran Reserva 7 a\u00f1os media", 460], ["ron", "Gran Reserva 7 a\u00f1os litro", 850], ["ron", "Gran Reserva 7 a\u00f1os cuarto", 230], ["ron", "Cristalino", 0], ["tequila", "Jimador botella", 1100], ["tequila", "Rancho Escondido", 750], ["tequila", "Cerro de Oro botella", 1100], ["trago", "Rancho Escondido 3x", 180], ["trago", "Jimador 3x", 360], ["trago", "Jimador", 150], ["trago", "Gran Reserva", 60], ["trago", "Ultra Lite", 50], ["trago", "Extra Lite", 50], ["trago", "Cerro de Oro 3x", 180], ["extras", "Descorche", 0, 0], ["extras", "Hielo extra", 0, 0], ["extras", "Empaques", 0, 0], ["extras", "Delivery", 0, 0]];
 function C(id){return CATS.filter(function(c){return c[0]==id})[0]||['x','Otros','Otros',0,0]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function $(n){return Number(n)||0}
@@ -79,7 +82,14 @@ function seed(){
   var m=[];for(var i=1;i<=10;i++)m.push({id:'m'+i,n:'Mesa '+i,mesero:'',items:[]});
   return{p:P,m:m,meseros:['Mesero 1','Mesero 2'],sales:[],ct:{t0:Date.now(),ini:{},add:{},fin:{}}}
 }
-function link(){S.sales.forEach(function(x,k){if(!x.n)x.n=k+1;if(x.ef==null){x.ef=x.total;x.tj=0}});S.seq=Math.max(S.seq||1,S.sales.reduce(function(a,x){return Math.max(a,x.n)},0)+1);S.p.forEach(function(c){if(c.eq||c.name.indexOf('Cubetazo ')!==0)return;var t=S.p.filter(function(x){return x.name==c.name.slice(9)&&x.id!=c.id})[0];if(t)c.eq={id:t.id,n:6}})}
+function ord(){var o={numeric:true,sensitivity:'base'};S.p.sort(function(a,b){return a.name.localeCompare(b.name,'es',o)||(a.pres||'').localeCompare(b.pres||'','es',o)})}
+function ensureExtras(){
+  ['Descorche','Hielo extra','Empaques','Delivery'].forEach(function(nm){
+    var ex=S.p.filter(function(p){return p.name.toLowerCase()==nm.toLowerCase()})[0];
+    if(!ex)S.p.push({id:'p'+uid(),cat:'extras',name:nm,price:0,v:null,pres:'',inv:false});
+  });
+}
+function link(){ensureExtras();ord();S.sales.forEach(function(x,k){if(!x.n)x.n=k+1;if(x.ef==null){x.ef=x.total;x.tj=0}});S.seq=Math.max(S.seq||1,S.sales.reduce(function(a,x){return Math.max(a,x.n)},0)+1);S.p.forEach(function(c){if(c.eq||c.name.indexOf('Cubetazo ')!==0)return;var t=S.p.filter(function(x){return x.name==c.name.slice(9)&&x.id!=c.id})[0];if(t)c.eq={id:t.id,n:6}})}
 function load(){try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.p)return s}catch(e){}return seed()}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
@@ -111,24 +121,43 @@ function vMesas(){
 }
 function addMesa(){var n=S.m.length+1;S.m.push({id:'m'+uid(),n:'Mesa '+n,mesero:'',items:[]});save();render()}
 function vMesa(){
-  var m=mesa(),h='<div class="row" style="padding-top:12px"><button class="btn sec sm" onclick="tid=null;render()">\u2039 Mesas</button><h2 style="margin:0">'+esc(m.n)+'</h2><b style="color:var(--gold)">'+money(tot(m))+'</b></div>';
-  h+='<select style="margin-top:8px" onchange="setMesero(this.value)"><option value="">\u00bfQui\u00e9n atiende?</option>'+S.meseros.map(function(x){return '<option'+(x==m.mesero?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>';
-  if(m.items.length)h+='<button class="btn" onclick="TIP=false;cuenta()">Ver cuenta y cobrar \u00b7 '+money(tot(m))+'</button>';
+  var m=mesa();
+  var pend=m.items.filter(function(i){return !i.sent&&C(pid(i.pid).cat)[3]}).reduce(function(a,i){return a+i.q},0);
+  var h='<div class="sticky-top"><div class="row"><button class="btn sec sm" onclick="tid=null;render()">\u2039 Mesas</button><h2 style="margin:0">'+esc(m.n)+'</h2><b style="color:var(--gold)">'+money(tot(m))+'</b></div>';
+  h+='<select style="margin-top:6px" onchange="setMesero(this.value)"><option value="">\u00bfQui\u00e9n atiende?</option>'+S.meseros.map(function(x){return '<option'+(x==m.mesero?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>';
+  if(m.items.length){
+    h+='<button class="btn" style="margin-top:6px" onclick="TIP=false;cuenta()">Ver cuenta y cobrar \u00b7 '+money(tot(m))+'</button>';
+    h+='<div class="grid"><button class="btn'+(pend?'':' sec')+'" onclick="cocina()">Enviar a cocina'+(pend?' ('+pend+')':'')+'</button><button class="btn sec" onclick="cambiar()">Cambiar o juntar</button></div>';
+  }
+  h+='</div>';
   h+='<div class="split"><div class="cats">'+CATS.map(function(c){return '<button class="'+(cat==c[0]?'on':'')+'" onclick="cat=\''+c[0]+'\';render()">'+c[2]+'</button>'}).join('')+'</div><div>';
   var L=S.p.filter(function(p){return p.cat==cat});
   if(!L.length)h+='<div class="mute" style="padding:12px">Sin productos. Agr\u00e9galos en Productos.</div>';
-  L.forEach(function(p){var n=cnt(p.id);h+='<div class="pr"><div style="min-width:0"><div style="font-size:14px;line-height:1.2">'+esc(dn(p))+'</div><div class="mute" style="color:var(--gold)">'+(p.v?'con opciones':p.price?money(p.price):'sin precio')+'</div></div><div class="q"><button onclick="dec(\''+p.id+'\')">\u2212</button><b style="min-width:20px;text-align:center'+(n?';color:var(--gold)':'')+'">'+n+'</b><button onclick="tap(\''+p.id+'\')">+</button></div></div>'});
+  L.forEach(function(p){var n=cnt(p.id);h+='<div class="pr"><div style="min-width:0"><div style="font-size:14px;line-height:1.2">'+esc(dn(p))+'</div><div class="mute" style="color:var(--gold)">'+(p.v?'con opciones':p.price?money(p.price):(p.cat=='extras'?'precio editable':'sin precio'))+'</div></div><div class="q"><button onclick="dec(\''+p.id+'\')">\u2212</button><b style="min-width:20px;text-align:center'+(n?';color:var(--gold)':'')+'">'+n+'</b><button onclick="tap(\''+p.id+'\')">+</button></div></div>'});
   h+='</div></div><h2>Pedido</h2>';
   if(!m.items.length)h+='<div class="mute">A\u00fan no hay productos.</div>';
   m.items.forEach(function(i,x){h+='<div class="card"><div class="row"><div style="min-width:0"><div>'+esc(i.name)+(i.sent?' <span class="mute">\u00b7 en cocina</span>':'')+'</div><div class="mute">'+money(i.pr)+(i.note?' \u00b7 '+esc(i.note):'')+'</div></div><div class="q"><button onclick="qty('+x+',-1)">\u2212</button><b>'+i.q+'</b><button onclick="qty('+x+',1)">+</button><button onclick="note('+x+')">\u270e</button></div></div></div>'});
-  if(m.items.length){h+='<button class="btn sec" onclick="cocina()">Enviar a cocina</button><button class="btn sec" onclick="cambiar()">Cambiar o juntar mesa</button>'}
   return h;
 }
 function setMesero(v){mesa().mesero=v;save();render()}
 function tap(id){
   var p=pid(id);
   if(p.v){var h='<div class="sheet" onclick="closeM()"><div onclick="event.stopPropagation()"><h2>'+esc(p.name)+'</h2>'+p.v.map(function(v,i){return '<button class="pr" onclick="add(\''+id+'\','+i+');closeM()"><span>'+esc(v[0])+'</span><b>'+money(v[1])+'</b></button>'}).join('')+'</div></div>';document.getElementById('modal').innerHTML=h;return}
+  if(p.cat=='extras'){
+    var v=prompt('Precio para '+p.name+' (C$):',p.price||'');
+    if(v===null)return;
+    var pr=Number(v);
+    if(isNaN(pr)||pr<0){toast('Precio no v\u00e1lido');return}
+    addExtra(id,pr);
+    return;
+  }
   add(id,-1);
+}
+function addExtra(id,pr){
+  var p=pid(id),m=mesa(),nm=dn(p);
+  var f=m.items.filter(function(i){return i.pid==id&&i.name==nm&&i.pr==pr&&!i.sent&&!i.note})[0];
+  if(f)f.q+=1;else m.items.push({pid:id,name:nm,pr:pr,q:1,note:'',sent:false});
+  save();render();
 }
 function cnt(id){return mesa().items.filter(function(i){return i.pid==id}).reduce(function(a,i){return a+i.q},0)}
 function dec(id){
@@ -242,9 +271,9 @@ function vProd(){
   });
   return h;
 }
-function setPres(id,v){pid(id).pres=v.trim();save();render()}
-function setN(id){var p=pid(id),n=prompt('Nombre del producto:',p.name);if(n&&n.trim()){p.name=n.trim();save();render()}}
-function addPres(id){var p=pid(id),t=prompt('Nueva presentaci\u00f3n de '+p.name+' (ej. Litro, Media, 12 oz):');if(!t||!t.trim())return;S.p.splice(S.p.indexOf(p)+1,0,{id:'p'+uid(),cat:p.cat,name:p.name,pres:t.trim(),price:0,v:null,inv:p.inv});save();render();toast('Agregada: ponle el precio')}
+function setPres(id,v){pid(id).pres=v.trim();ord();save();render()}
+function setN(id){var p=pid(id),n=prompt('Nombre del producto:',p.name);if(n&&n.trim()){p.name=n.trim();ord();save();render()}}
+function addPres(id){var p=pid(id),t=prompt('Nueva presentaci\u00f3n de '+p.name+' (ej. Litro, Media, 12 oz):');if(!t||!t.trim())return;S.p.splice(S.p.indexOf(p)+1,0,{id:'p'+uid(),cat:p.cat,name:p.name,pres:t.trim(),price:0,v:null,inv:p.inv});ord();save();render();toast('Agregada: ponle el precio')}
 function setP(id,v){pid(id).price=$(v);save()}
 function setVp(id,i,v){pid(id).v[i][1]=$(v);save()}
 function setInv(id,v){pid(id).inv=v;save()}
@@ -277,9 +306,9 @@ function csv(){
   if(!S.sales.length){toast('A\u00fan no hay ventas');return}
   var r=[['No.','Fecha','Hora','Mesa','Mesero','Pago','Producto','Cantidad','Precio','Subtotal']];
   S.sales.forEach(function(s){var d=new Date(s.t);s.items.forEach(function(i){r.push([s.n,d.toLocaleDateString('es-NI'),d.toLocaleTimeString('es-NI',{hour:'2-digit',minute:'2-digit'}),s.mesa,s.mesero,payTxt(s),i.name,i.q,i.pr,i.q*i.pr])});if(s.tip)r.push([s.n,d.toLocaleDateString('es-NI'),d.toLocaleTimeString('es-NI',{hour:'2-digit',minute:'2-digit'}),s.mesa,s.mesero,payTxt(s),'Propina 10%',1,s.tip,s.tip])});
-  bajar('ventas-donpedro-'+fechaN()+'.csv','\ufeff'+r.map(function(x){return x.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv');
+  bajar('ventas-atayus-'+fechaN()+'.csv','\ufeff'+r.map(function(x){return x.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv');
 }
-function respaldo(){bajar('respaldo-donpedro-'+fechaN()+'.json',JSON.stringify(S),'application/json')}
+function respaldo(){bajar('respaldo-atayus-'+fechaN()+'.json',JSON.stringify(S),'application/json')}
 function restaurar(inp){
   var f=inp.files[0];if(!f)return;var r=new FileReader();
   r.onload=function(){try{var d=JSON.parse(r.result);if(!d.p||!d.m)throw 0;if(!confirm('Esto reemplaza los datos actuales con el respaldo. \u00bfContinuar?'))return;S=d;link();save();render();toast('Respaldo restaurado')}catch(e){toast('Archivo no v\u00e1lido')}};
