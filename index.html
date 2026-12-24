@@ -23,7 +23,7 @@ h2{font-size:22px;margin:10px 0}
 .mute{color:var(--mute);font-size:13px}
 button{font:inherit;cursor:pointer;color:inherit}
 input,select{font:inherit;color:var(--ink);background:var(--sf2);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}
-.btn{background:var(--gold);color:#1b1305;border:0;border-radius:10px;padding:12px;font-weight:700;width:100%;margin-top:8px}
+.btn{background:var(--gold);color:#1b1305;border:0;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;width:100%;margin-top:6px}
 .btn.sec{background:none;color:var(--gold);border:1px solid var(--gold)}
 .btn.sm{width:auto;padding:7px 12px;margin:0;font-size:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -113,6 +113,7 @@ function addMesa(){var n=S.m.length+1;S.m.push({id:'m'+uid(),n:'Mesa '+n,mesero:
 function vMesa(){
   var m=mesa(),h='<div class="row" style="padding-top:12px"><button class="btn sec sm" onclick="tid=null;render()">\u2039 Mesas</button><h2 style="margin:0">'+esc(m.n)+'</h2><b style="color:var(--gold)">'+money(tot(m))+'</b></div>';
   h+='<select style="margin-top:8px" onchange="setMesero(this.value)"><option value="">\u00bfQui\u00e9n atiende?</option>'+S.meseros.map(function(x){return '<option'+(x==m.mesero?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>';
+  if(m.items.length)h+='<button class="btn" onclick="TIP=false;cuenta()">Ver cuenta y cobrar \u00b7 '+money(tot(m))+'</button>';
   h+='<div class="split"><div class="cats">'+CATS.map(function(c){return '<button class="'+(cat==c[0]?'on':'')+'" onclick="cat=\''+c[0]+'\';render()">'+c[2]+'</button>'}).join('')+'</div><div>';
   var L=S.p.filter(function(p){return p.cat==cat});
   if(!L.length)h+='<div class="mute" style="padding:12px">Sin productos. Agr\u00e9galos en Productos.</div>';
@@ -120,7 +121,7 @@ function vMesa(){
   h+='</div></div><h2>Pedido</h2>';
   if(!m.items.length)h+='<div class="mute">A\u00fan no hay productos.</div>';
   m.items.forEach(function(i,x){h+='<div class="card"><div class="row"><div style="min-width:0"><div>'+esc(i.name)+(i.sent?' <span class="mute">\u00b7 en cocina</span>':'')+'</div><div class="mute">'+money(i.pr)+(i.note?' \u00b7 '+esc(i.note):'')+'</div></div><div class="q"><button onclick="qty('+x+',-1)">\u2212</button><b>'+i.q+'</b><button onclick="qty('+x+',1)">+</button><button onclick="note('+x+')">\u270e</button></div></div></div>'});
-  if(m.items.length){h+='<button class="btn sec" onclick="cocina()">Enviar a cocina</button><button class="btn sec" onclick="cambiar()">Cambiar o juntar mesa</button><button class="btn" onclick="TIP=false;cuenta()">Ver cuenta y cobrar \u00b7 '+money(tot(m))+'</button>'}
+  if(m.items.length){h+='<button class="btn sec" onclick="cocina()">Enviar a cocina</button><button class="btn sec" onclick="cambiar()">Cambiar o juntar mesa</button>'}
   return h;
 }
 function setMesero(v){mesa().mesero=v;save();render()}
@@ -164,7 +165,7 @@ function tipV(m){return TIP?Math.round(tot(m)*0.1):0}
 function tipo(v){TIP=!!v;cuenta()}
 function cuenta(){
   var m=mesa(),tp=tipV(m);
-  document.getElementById('modal').innerHTML='<div class="sheet"><div>'+ticket(m,'CUENTA No. '+pad4(S.seq||1),m.items,true,null,'',tp)+'<div class="mute noprint">Propina 10%</div><div class="grid noprint"><button class="btn'+(TIP?' sec':'')+'" onclick="tipo(0)">Sin propina</button><button class="btn'+(TIP?'':' sec')+'" onclick="tipo(1)">Con propina</button></div><button class="btn sec noprint" onclick="window.print()">Imprimir cuenta</button><button class="btn sec noprint" onclick="wspC()">Enviar por WhatsApp</button><div class="mute noprint" style="margin-top:12px">\u00bfC\u00f3mo pag\u00f3 el cliente?</div><div class="grid noprint"><button class="btn" onclick="cobrar(\'ef\')">Efectivo</button><button class="btn" onclick="cobrar(\'tj\')">Tarjeta</button></div><button class="btn sec noprint" onclick="cobrar(\'mx\')">Mixto (efectivo y tarjeta)</button><button class="btn sec noprint" onclick="closeM()">Volver</button></div></div>';
+  document.getElementById('modal').innerHTML='<div class="sheet"><div>'+ticket(m,'CUENTA No. '+pad4(S.seq||1),m.items,true,null,'',tp)+'<div class="mute noprint">Propina 10%</div><div class="grid noprint"><button class="btn'+(TIP?' sec':'')+'" onclick="tipo(0)">Sin propina</button><button class="btn'+(TIP?'':' sec')+'" onclick="tipo(1)">Con propina</button></div><button class="btn sec noprint" onclick="window.print()">Imprimir cuenta</button><button class="btn sec noprint" onclick="closeM()">Volver</button><div class="mute noprint" style="margin-top:12px">\u00bfC\u00f3mo pag\u00f3 el cliente?</div><div class="grid noprint"><button class="btn" onclick="cobrar(\'ef\')">Efectivo</button><button class="btn" onclick="cobrar(\'tj\')">Tarjeta</button></div><button class="btn sec noprint" onclick="cobrar(\'mx\')">Mixto (efectivo y tarjeta)</button><button class="btn sec noprint" onclick="wspC()">Enviar por WhatsApp</button></div></div>';
 }
 function cobrar(f){
   var m=mesa(),T=tot(m),tp=tipV(m),TT=T+tp,ef=TT,tj=0;
