@@ -1,13 +1,20 @@
 {
-  "name": "Atayu's Beer House POS",
-  "short_name": "Atayu POS",
-  "start_url": "./index.html",
-  "scope": "./",
+  "name": "Atayu's Beer House",
+  "short_name": "Atayu's",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6f1e9",
-  "theme_color": "#b4541f",
+  "background_color": "#0f0d0b",
+  "theme_color": "#f2b705",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
