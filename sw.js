@@ -1,4 +1,4 @@
-const CACHE = 'atayus-v10';
+const CACHE = 'atayus-v11';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', e => {
